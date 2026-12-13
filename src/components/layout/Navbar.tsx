@@ -1,104 +1,104 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navLinks = [
     { name: "Services", href: "/services" },
+    { name: "Work", href: "/portfolio" },
     { name: "About", href: "/about" },
-    { name: "Portfolio", href: "/portfolio" },
     { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
     const pathname = usePathname();
 
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 12);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+
     return (
-        <nav className="sticky top-0 z-50 w-full border-b border-gray-200 bg-white/80 backdrop-blur-md dark:border-gray-800 dark:bg-gray-950/80">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="flex h-16 items-center justify-between">
-                    {/* Logo */}
-                    <Link href="/" className="flex items-center gap-2">
-                        <div className="relative h-8 w-32">
-                            <Image
-                                src="/logo.png"
-                                alt="Confyans Logo"
-                                fill
-                                className="object-contain object-left"
-                                priority
-                            />
-                        </div>
-                    </Link>
+        <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 md:px-6 md:pt-5">
+            <nav
+                className={cn(
+                    "mx-auto flex h-16 max-w-6xl items-center justify-between rounded-full border bg-white/95 pr-2 pl-5 backdrop-blur-xl transition-all md:pl-6",
+                    scrolled ? "border-line shadow-[0_10px_40px_-12px_rgba(7,11,24,0.25)]" : "border-white/20"
+                )}
+                aria-label="Main"
+            >
+                <Link href="/" className="relative h-7 w-28 shrink-0" aria-label="Confyans home">
+                    <Image src="/logo.png" alt="Confyans" fill sizes="112px" className="object-contain object-left" priority />
+                </Link>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex md:items-center md:gap-8">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className={cn(
-                                    "text-sm font-medium transition-colors hover:text-primary",
-                                    pathname === link.href
-                                        ? "text-primary font-semibold"
-                                        : "text-gray-700 dark:text-gray-200"
-                                )}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
+                <div className="hidden items-center gap-1 md:flex">
+                    {navLinks.map((link) => (
                         <Link
-                            href="/contact"
-                            className="rounded-full bg-primary px-5 py-2 text-sm font-medium text-white hover:bg-primary/90 transition-colors"
+                            key={link.name}
+                            href={link.href}
+                            className={cn(
+                                "rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                                isActive(link.href) ? "bg-paper text-ink" : "text-muted-foreground hover:text-ink"
+                            )}
                         >
-                            Get Started
+                            {link.name}
                         </Link>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className="md:hidden p-2 text-gray-700 dark:text-gray-200"
-                        onClick={() => setIsOpen(!isOpen)}
-                        aria-label="Toggle menu"
-                    >
-                        {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-                    </button>
+                    ))}
                 </div>
-            </div>
 
-            {/* Mobile Navigation */}
+                <Link
+                    href="/contact"
+                    className="hidden h-12 items-center gap-2 rounded-full bg-ink px-5 text-sm font-semibold text-white transition-colors hover:bg-primary md:inline-flex"
+                >
+                    Start a project
+                    <ArrowUpRight className="h-4 w-4" />
+                </Link>
+
+                <button
+                    className="flex h-12 w-12 items-center justify-center rounded-full text-ink md:hidden"
+                    onClick={() => setIsOpen((v) => !v)}
+                    aria-label={isOpen ? "Close menu" : "Open menu"}
+                    aria-expanded={isOpen}
+                >
+                    {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </button>
+            </nav>
+
             {isOpen && (
-                <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
-                    <div className="container mx-auto px-4 py-4 flex flex-col gap-4">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.name}
-                                href={link.href}
-                                className={cn(
-                                    "text-base font-medium transition-colors hover:text-primary",
-                                    pathname === link.href
-                                        ? "text-primary font-semibold"
-                                        : "text-gray-700 dark:text-gray-200"
-                                )}
-                                onClick={() => setIsOpen(false)}
-                            >
-                                {link.name}
-                            </Link>
-                        ))}
+                <div className="mx-auto mt-2 max-w-6xl rounded-3xl border border-line bg-white p-3 shadow-xl md:hidden">
+                    {navLinks.map((link) => (
                         <Link
-                            href="/contact"
-                            className="w-full rounded-md bg-primary px-5 py-3 text-center text-base font-medium text-white hover:bg-primary/90"
+                            key={link.name}
+                            href={link.href}
                             onClick={() => setIsOpen(false)}
+                            className={cn(
+                                "block rounded-2xl px-4 py-3 text-base font-medium",
+                                isActive(link.href) ? "bg-paper text-ink" : "text-muted-foreground"
+                            )}
                         >
-                            Get Started
+                            {link.name}
                         </Link>
-                    </div>
+                    ))}
+                    <Link
+                        href="/contact"
+                        onClick={() => setIsOpen(false)}
+                        className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-ink px-4 py-3.5 text-base font-semibold text-white"
+                    >
+                        Start a project
+                        <ArrowUpRight className="h-4 w-4" />
+                    </Link>
                 </div>
             )}
-        </nav>
+        </header>
     );
 }

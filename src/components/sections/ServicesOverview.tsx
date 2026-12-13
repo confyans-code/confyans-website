@@ -1,64 +1,55 @@
-import { Code, Smartphone, Cloud, ShieldCheck } from "lucide-react";
 import Link from "next/link";
-
-const services = [
-    {
-        title: "Web Development",
-        description: "Custom websites and web applications built with modern frameworks like Next.js and React.",
-        icon: Code,
-        href: "/services#web",
-    },
-    {
-        title: "Mobile Apps",
-        description: "Native and cross-platform mobile applications for iOS and Android using React Native.",
-        icon: Smartphone,
-        href: "/services#mobile",
-    },
-    {
-        title: "Cloud Solutions",
-        description: "Scalable cloud infrastructure, migration, and management on AWS, Azure, and Google Cloud.",
-        icon: Cloud,
-        href: "/services#cloud",
-    },
-    {
-        title: "Cybersecurity",
-        description: "Comprehensive security audits, penetration testing, and data protection strategies.",
-        icon: ShieldCheck,
-        href: "/services#security",
-    },
-];
+import { ArrowUpRight } from "lucide-react";
+import { services } from "@/data/site";
+import { Container, SectionHeading, ButtonLink } from "@/components/ui/primitives";
+import { Reveal } from "@/components/ui/Reveal";
 
 export function ServicesOverview() {
     return (
-        <section className="py-20 bg-gray-50 dark:bg-gray-900/50">
-            <div className="container mx-auto px-4 md:px-6">
-                <div className="flex flex-col items-center justify-center space-y-4 text-center">
-                    <div className="inline-block rounded-lg bg-primary/10 px-3 py-1 text-sm text-primary">
-                        Our Services
-                    </div>
-                    <h2 className="text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl text-gray-900 dark:text-white">
-                        Comprehensive Tech Solutions
-                    </h2>
-                    <p className="max-w-[700px] text-gray-600 dark:text-gray-400 md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                        We offer a full range of software development services to help your business grow and succeed in the digital age.
-                    </p>
+        <section className="bg-paper py-24 lg:py-32">
+            <Container>
+                <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+                    <SectionHeading
+                        eyebrow="What we do"
+                        title="One team for your whole product, from interface to infrastructure"
+                        description="Bring us in for a single service or the entire lifecycle. Either way you work with the same senior engineers throughout."
+                    />
+                    <ButtonLink href="/services" variant="outline" className="shrink-0">
+                        All services
+                    </ButtonLink>
                 </div>
-                <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 py-12 sm:grid-cols-2 lg:grid-cols-4">
-                    {services.map((service) => (
-                        <Link
-                            key={service.title}
-                            href={service.href}
-                            className="group relative overflow-hidden rounded-lg border border-gray-200 bg-white p-6 shadow-sm transition-all hover:shadow-md dark:border-gray-800 dark:bg-gray-950"
-                        >
-                            <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-white transition-colors">
-                                <service.icon className="h-6 w-6" />
-                            </div>
-                            <h3 className="mt-4 text-lg font-bold text-gray-900 dark:text-white">{service.title}</h3>
-                            <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">{service.description}</p>
-                        </Link>
+
+                <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {services.map((service, i) => (
+                        <Reveal key={service.id} delay={(i % 3) * 0.08}>
+                            <Link
+                                href={`/services#${service.id}`}
+                                className="group relative flex h-full flex-col rounded-3xl border border-line bg-white p-8 transition-all hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_20px_50px_-20px_rgba(47,102,246,0.35)]"
+                            >
+                                <div className="flex items-start justify-between">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                                        <service.icon className="h-6 w-6" />
+                                    </div>
+                                    <span className="font-mono text-xs text-muted-foreground">0{i + 1}</span>
+                                </div>
+                                <h3 className="mt-8 font-display text-xl font-semibold text-ink">{service.title}</h3>
+                                <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{service.short}</p>
+                                <div className="mt-6 flex flex-wrap gap-1.5">
+                                    {service.stack.slice(0, 4).map((t) => (
+                                        <span key={t} className="rounded-full bg-paper px-2.5 py-1 text-xs font-medium text-ink/70">
+                                            {t}
+                                        </span>
+                                    ))}
+                                </div>
+                                <div className="mt-6 flex items-center gap-1 text-sm font-semibold text-primary">
+                                    Learn more
+                                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                </div>
+                            </Link>
+                        </Reveal>
                     ))}
                 </div>
-            </div>
+            </Container>
         </section>
     );
 }

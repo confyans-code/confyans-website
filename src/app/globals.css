@@ -2,15 +2,22 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-  --primary: #2563EB;
+  --foreground: #0b1222;
+  --primary: #2f66f6;
   --primary-foreground: #ffffff;
-  --secondary: #10B981;
-  --secondary-foreground: #ffffff;
-  --muted: #F3F4F6;
-  --muted-foreground: #6B7280;
+  --secondary: #5fd31b;
+  --secondary-foreground: #0b1222;
+  --muted: #f3f5f9;
+  --muted-foreground: #5b6478;
   --card: #ffffff;
-  --card-foreground: #1F2937;
+  --card-foreground: #0b1222;
+
+  /* Brand palette (website) */
+  --ink: #070b18;
+  --ink-2: #0e1428;
+  --paper: #f6f7fb;
+  --line: #e4e7ef;
+  --lime: #6ee02a;
 }
 
 @theme inline {
@@ -24,20 +31,32 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-sora);
+
+  --animate-marquee: marquee 40s linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
-    --primary: #3B82F6;
+    --primary: #4b7bff;
     --primary-foreground: #ffffff;
-    --secondary: #34D399;
-    --secondary-foreground: #ffffff;
-    --muted: #1F2937;
-    --muted-foreground: #9CA3AF;
+    --secondary: #6ee02a;
+    --secondary-foreground: #0b1222;
+    --muted: #1f2937;
+    --muted-foreground: #9ca3af;
     --card: #171717;
     --card-foreground: #ededed;
   }
@@ -47,4 +66,48 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Subtle engineering grid used on dark bands */
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-grid-light {
+  background-image:
+    linear-gradient(to right, rgb(11 18 34 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(11 18 34 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* The marketing site has a fixed light/dark-band design, so it opts out of
+   the OS dark-mode token swap that the admin dashboard uses. */
+.site-theme {
+  color-scheme: light;
+  --background: #ffffff;
+  --foreground: #0b1222;
+  --primary: #2f66f6;
+  --primary-foreground: #ffffff;
+  --secondary: #5fd31b;
+  --secondary-foreground: #0b1222;
+  --muted: #f3f5f9;
+  --muted-foreground: #5b6478;
+  --card: #ffffff;
+  --card-foreground: #0b1222;
 }
