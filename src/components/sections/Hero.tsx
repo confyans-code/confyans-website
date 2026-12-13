@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { CheckCircle2, GitBranch, Activity } from "lucide-react";
 import { ButtonLink, Container, Eyebrow } from "@/components/ui/primitives";
 import { techStack } from "@/data/site";
+import { HeroVisual } from "./HeroVisual";
 
 export function Hero() {
     return (
@@ -52,20 +52,10 @@ export function Hero() {
                         </ul>
                     </div>
 
-                    <div className="relative mx-auto w-full max-w-md lg:max-w-none">
-                        <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-white/10 shadow-2xl shadow-primary/20">
-                            <Image
-                                src="/images/hero-visual.png"
-                                alt="Abstract visualisation of connected software systems"
-                                fill
-                                sizes="(min-width: 1024px) 40vw, 90vw"
-                                className="object-cover"
-                                priority
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-transparent" />
-                        </div>
+                    <div className="relative mx-auto w-full max-w-md min-w-0 lg:max-w-none">
+                        <HeroVisual />
 
-                        <div className="absolute -left-4 top-10 w-60 rounded-2xl border border-white/10 bg-ink-2/90 p-4 shadow-xl backdrop-blur-md sm:-left-10">
+                        <div className="absolute -left-4 bottom-36 hidden w-60 rounded-2xl border border-white/10 bg-ink-2/90 p-4 shadow-xl backdrop-blur-md sm:-left-10 sm:block">
                             <div className="flex items-center gap-2 text-xs text-white/50">
                                 <GitBranch className="h-3.5 w-3.5" /> main · sprint 06
                             </div>
@@ -75,7 +65,7 @@ export function Hero() {
                             </div>
                         </div>
 
-                        <div className="absolute -right-2 bottom-10 w-52 rounded-2xl border border-white/10 bg-white p-4 shadow-xl sm:-right-8">
+                        <div className="absolute -right-2 bottom-36 hidden w-52 rounded-2xl border border-white/10 bg-white p-4 shadow-xl sm:-right-8 sm:block">
                             <div className="flex items-center justify-between text-xs text-muted-foreground">
                                 <span>Uptime · 30 days</span>
                                 <Activity className="h-3.5 w-3.5 text-primary" />
