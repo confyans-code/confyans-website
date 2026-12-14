@@ -22,8 +22,8 @@ export const company = {
     name: "Confyans",
     tagline: "Software that earns your confidence.",
     email: "contact@confyans.com",
-    phone: "+91 7994325552",
-    phoneHref: "tel:+917994325552",
+    phone: "+91 8849820062",
+    phoneHref: "tel:+918849820062",
     address: ["UL Cyberpark", "Nellikode", "Kozhikode, Kerala 673016", "India"],
     mapUrl: "https://maps.google.com/?q=UL+Cyberpark+Kozhikode",
     hours: [

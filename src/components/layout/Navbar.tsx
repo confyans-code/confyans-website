@@ -60,7 +60,7 @@ export function Navbar() {
 
                 <div className="hidden items-center gap-5 md:flex">
                     <a
-                        href={`tel:${company.phone.replace(/\s/g, "")}`}
+                        href={company.phoneHref}
                         className="hidden items-center gap-2 text-sm text-white/70 transition-colors hover:text-white lg:flex"
                     >
                         <Phone className="h-4 w-4 text-lime" />
