@@ -56,7 +56,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     return (
         <>
             {/* Hero */}
-            <section className="relative overflow-hidden bg-ink pt-36 lg:pt-44">
+            <section className="relative overflow-hidden bg-ink pt-32 lg:pt-40">
                 <div className="absolute inset-0 bg-grid [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
                 <div className="pointer-events-none absolute -top-40 left-1/2 h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-primary/25 blur-[120px]" />
                 <Container className="relative">

@@ -44,25 +44,25 @@ const team = [
         name: "Alex Johnson",
         role: "CEO & Founder",
         bio: "Sets company direction and works closely with clients on product strategy.",
-        image: "/images/team-1.png",
+        image: "/images/team-1.jpg",
     },
     {
         name: "Sarah Williams",
         role: "CTO",
         bio: "Leads architecture, engineering standards and our cloud practice.",
-        image: "/images/team-2.png",
+        image: "/images/team-2.jpg",
     },
     {
         name: "Michael Brown",
         role: "Lead Developer",
         bio: "Heads the web and mobile teams and reviews every major technical decision.",
-        image: "/images/team-3.png",
+        image: "/images/team-3.jpg",
     },
     {
         name: "Emily Davis",
         role: "Product Manager",
         bio: "Keeps projects on scope and on schedule, and clients always in the loop.",
-        image: "/images/team-4.png",
+        image: "/images/team-4.jpg",
     },
 ];
 
@@ -81,7 +81,7 @@ export default function AboutPage() {
                     <Reveal className="relative">
                         <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] bg-paper">
                             <Image
-                                src="/images/office-environment.png"
+                                src="/images/office.jpg"
                                 alt="The Confyans workspace"
                                 fill
                                 sizes="(min-width: 1024px) 45vw, 100vw"

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     title: "Confyans — Software that earns your confidence",
     description:
       "Web, mobile, cloud, DevOps, QA and AI engineering from a senior team in Kozhikode, Kerala.",
-    images: ["/images/hero-visual.png"],
+    images: ["/images/og-image.jpg"],
   },
 };
 
